@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-11-28T12:51:22Z",
+  "updatedAt": "2026-11-29T13:07:22Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -37,7 +37,10 @@
     "manybooks:121318",
     "standardebooks:beryl-de-zoete",
     "openlibrary:/works/OL262554W",
-    "openlibrary:/works/OL8193416W"
+    "openlibrary:/works/OL8193416W",
+    "manybooks:400570",
+    "standardebooks:the-duke-of-yorks-steps",
+    "openlibrary:/works/OL2772007W"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -75,7 +78,10 @@
     "welsh-fairy-tales-and-other-stories",
     "confessions-of-zeno",
     "the-complete-sherlock-holmes-4-novels-56-stories",
-    "the-picture-of-dorian-gray"
+    "the-picture-of-dorian-gray",
+    "sea-of-dreams",
+    "the-duke-of-york-s-steps",
+    "the-yellow-wallpaper"
   ],
   "history": [
     {
@@ -401,6 +407,33 @@
       "chapters": 21,
       "words": 83638,
       "importedAt": "2026-11-28T12:51:22Z"
+    },
+    {
+      "sourceId": "manybooks:400570",
+      "slug": "sea-of-dreams",
+      "title": "Sea Of Dreams",
+      "source": "ManyBooks",
+      "chapters": 47,
+      "words": 99421,
+      "importedAt": "2026-11-29T13:06:30Z"
+    },
+    {
+      "sourceId": "standardebooks:the-duke-of-yorks-steps",
+      "slug": "the-duke-of-york-s-steps",
+      "title": "The Duke of York’s Steps",
+      "source": "Standard Ebooks",
+      "chapters": 28,
+      "words": 83518,
+      "importedAt": "2026-11-29T13:06:32Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL2772007W",
+      "slug": "the-yellow-wallpaper",
+      "title": "The Yellow Wallpaper",
+      "source": "Open Library",
+      "chapters": 52,
+      "words": 6685,
+      "importedAt": "2026-11-29T13:07:22Z"
     }
   ]
 }
