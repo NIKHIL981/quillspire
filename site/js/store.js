@@ -172,6 +172,40 @@ window.InkStore = {
     return this._read(STORAGE_KEYS.CUSTOM_NOVELS, {});
   },
 
+  getSubmissions() {
+    return this._read('inkrealm_submissions_v1', []);
+  },
+  addSubmission(sub) {
+    const list = this.getSubmissions();
+    list.unshift({ id: 'sub_' + Date.now(), status: 'Pending', createdAt: new Date().toISOString(), ...sub });
+    this._write('inkrealm_submissions_v1', list);
+    return list[0];
+  },
+  updateSubmissionStatus(id, status) {
+    const list = this.getSubmissions().map(s => s.id === id ? { ...s, status } : s);
+    this._write('inkrealm_submissions_v1', list);
+  },
+  deleteSubmission(id) {
+    this._write('inkrealm_submissions_v1', this.getSubmissions().filter(s => s.id !== id));
+  },
+
+  getReports() {
+    return this._read('inkrealm_reports_v1', []);
+  },
+  addReport(rep) {
+    const list = this.getReports();
+    list.unshift({ id: 'rep_' + Date.now(), status: 'Open', createdAt: new Date().toISOString(), ...rep });
+    this._write('inkrealm_reports_v1', list);
+    return list[0];
+  },
+  updateReportStatus(id, status) {
+    const list = this.getReports().map(r => r.id === id ? { ...r, status } : r);
+    this._write('inkrealm_reports_v1', list);
+  },
+  deleteReport(id) {
+    this._write('inkrealm_reports_v1', this.getReports().filter(r => r.id !== id));
+  },
+
   // Profile & Settings
   getProfile() {
     return this._read(STORAGE_KEYS.USER_PROFILE, { username: 'GuestReader', bio: 'Avid web novel explorer.' });

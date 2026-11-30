@@ -211,6 +211,7 @@ async function handleRoute() {
   else if (route === 'novel' && parts[1]) await renderNovelDetail(decodeURIComponent(parts[1]));
   else if (route === 'read' && parts[1]) await renderReader(decodeURIComponent(parts[1]), Number(parts[2] || 1));
   else if (route === 'studio' || route === 'admin') renderStudio();
+  else if (route === 'submit') renderSubmitNovel();
   else renderHome();
 
   refreshIcons();
@@ -840,6 +841,10 @@ async function renderNovelDetail(slug) {
 
             <button onclick="openDownloadModal('${esc(slug)}')" class="px-4 py-2.5 rounded-xl surface-card hover:border-indigo-500/50 text-sm font-semibold flex items-center gap-1.5 transition">
               <i data-lucide="download" class="w-4 h-4"></i> Offline eBook
+            </button>
+
+            <button onclick="openReportModal('${esc(slug)}', '${esc(novel.title)}')" class="px-4 py-2.5 rounded-xl surface-card hover:border-rose-500/50 text-rose-400 text-sm font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="flag" class="w-4 h-4"></i> Report / Claim
             </button>
           </div>
         </div>
@@ -1607,6 +1612,221 @@ function unlockStudioPin(e) {
   }
 }
 
+function renderStudioInboxTab() {
+  const subs = InkStore.getSubmissions();
+  const reps = InkStore.getReports();
+  return `
+  <div class="space-y-8">
+    <!-- Novel Submissions -->
+    <div class="surface-card rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="feather" class="w-4 h-4 text-indigo-400"></i> Author Novel Submissions (${subs.length})</h3>
+      </div>
+      ${subs.length ? `
+        <div class="space-y-3">
+          ${subs.map(s => `
+            <div class="surface-subtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm">${esc(s.title)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold badge-indigo border">${esc(s.genre)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${s.status === 'Published' ? 'badge-emerald' : 'badge-amber'} border">${esc(s.status)}</span>
+                </div>
+                <div class="text-xs text-muted">By <strong>${esc(s.authorName)}</strong> (${esc(s.authorEmail || 'no email')}) &bull; ${esc(s.createdAt?.slice(0, 10) || '')} &bull; ${(s.chapters || []).length} chapter(s)</div>
+                <p class="text-xs text-muted line-clamp-2">${esc(s.synopsis || '')}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${s.status !== 'Published' ? `<button onclick="approveSubmission('${esc(s.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Approve & Publish</button>` : ''}
+                <button onclick="InkStore.deleteSubmission('${esc(s.id)}');renderStudio();" class="px-3 py-1.5 rounded-lg surface-card text-rose-400 text-xs font-bold hover:border-rose-500/50">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '<p class="text-xs text-muted">No author submissions yet.</p>'}
+    </div>
+
+    <!-- User Reports & Claims -->
+    <div class="surface-card rounded-2xl p-6 space-y-4">
+      <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="flag" class="w-4 h-4 text-rose-400"></i> Novel Reports & Claims (${reps.length})</h3>
+      ${reps.length ? `
+        <div class="space-y-3">
+          ${reps.map(r => `
+            <div class="surface-subtle rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm">${esc(r.novelTitle || r.slug)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold badge-rose border">${esc(r.reason)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${r.status === 'Resolved' ? 'badge-emerald' : 'badge-amber'} border">${esc(r.status)}</span>
+                </div>
+                <div class="text-xs text-muted">Contact: ${esc(r.email || 'Anonymous')} &bull; ${esc(r.createdAt?.slice(0, 10) || '')}</div>
+                ${r.details ? `<p class="text-xs text-muted">${esc(r.details)}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${r.status !== 'Resolved' ? `<button onclick="InkStore.updateReportStatus('${esc(r.id)}','Resolved');renderStudio();" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Mark Resolved</button>` : ''}
+                <button onclick="InkStore.deleteReport('${esc(r.id)}');renderStudio();" class="px-3 py-1.5 rounded-lg surface-card text-rose-400 text-xs font-bold hover:border-rose-500/50">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '<p class="text-xs text-muted">No reports or claims yet.</p>'}
+    </div>
+  </div>`;
+}
+
+function approveSubmission(id) {
+  const sub = InkStore.getSubmissions().find(s => s.id === id);
+  if (!sub) return;
+  const slug = InkImporter.slugify(sub.title) || ('novel-' + Date.now());
+  const novelObj = {
+    slug,
+    title: sub.title,
+    author: sub.authorName || 'Author',
+    genre: sub.genre || 'Fantasy',
+    status: sub.novelStatus || 'Ongoing',
+    tags: sub.tags || [sub.genre || 'Fantasy'],
+    synopsis: sub.synopsis || '',
+    cover: sub.cover || InkImporter.generateCoverDataUrl(sub.title, sub.authorName, sub.genre),
+    chapters: sub.chapters || [],
+    createdAt: new Date().toISOString().slice(0, 10),
+    updatedAt: new Date().toISOString().slice(0, 10),
+  };
+  InkStore.saveCustomNovel(novelObj);
+  InkStore.updateSubmissionStatus(id, 'Published');
+  toast(`"${sub.title}" published to catalog!`, 'success');
+  renderStudio();
+}
+
+function openReportModal(slug, title) {
+  openModal(`
+    <form onsubmit="submitNovelReport(event, '${esc(slug)}', '${esc(title)}')" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="flag" class="w-4 h-4 text-rose-400"></i> Report or Claim Novel</h3>
+        <button type="button" onclick="closeModal()" class="text-muted hover:text-white">&times;</button>
+      </div>
+      <div class="text-xs text-muted">Novel: <strong class="text-[var(--text-primary)]">${esc(title)}</strong></div>
+      <label class="block text-xs font-semibold">Reason / Issue Type
+        <select id="rep-reason" class="mt-1 w-full px-3 py-2 rounded-xl surface-subtle text-sm">
+          <option value="Copyright / DMCA Claim">Copyright / DMCA Claim</option>
+          <option value="Broken or Missing Chapters">Broken or Missing Chapters</option>
+          <option value="Wrong Genre or Tags">Wrong Genre or Tags</option>
+          <option value="Translation / Formatting Error">Translation / Formatting Error</option>
+          <option value="Inappropriate Content">Inappropriate Content</option>
+          <option value="Other Issue">Other Issue (write below)</option>
+        </select>
+      </label>
+      <label class="block text-xs font-semibold">Details / Claim Description
+        <textarea id="rep-details" rows="3" required placeholder="Describe what is wrong, or provide your ownership/claim details..." class="mt-1 w-full p-3 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      </label>
+      <label class="block text-xs font-semibold">Your Email (optional, for follow-up)
+        <input id="rep-email" type="email" placeholder="you@example.com" class="mt-1 w-full px-3 py-2 rounded-xl surface-subtle text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl surface-subtle text-xs font-bold">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Submit Report</button>
+      </div>
+    </form>
+  `);
+}
+
+function submitNovelReport(e, slug, novelTitle) {
+  e.preventDefault();
+  const reason = document.getElementById('rep-reason')?.value || 'Other Issue';
+  const details = document.getElementById('rep-details')?.value.trim() || '';
+  const email = document.getElementById('rep-email')?.value.trim() || '';
+  InkStore.addReport({ slug, novelTitle, reason, details, email });
+  closeModal();
+  toast('Thank you! Your report has been saved for admin review.', 'success');
+}
+
+function renderSubmitNovel() {
+  const root = document.getElementById('app-root');
+  root.innerHTML = `
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6 fade-in">
+    <div>
+      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold badge-indigo border uppercase tracking-wider">Author Portal</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Submit & Publish Your Novel</h1>
+      <p class="text-sm text-muted mt-1">Share your webnovel on Quillspire. Fill in your author & novel details and paste or upload your chapters.</p>
+    </div>
+
+    <form onsubmit="handlePublicNovelSubmit(event)" class="surface-card rounded-2xl p-6 space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <label class="font-semibold">Author Name *
+          <input id="sub-author" required placeholder="Your pen name" class="mt-1 w-full px-3.5 py-2.5 rounded-xl surface-subtle text-sm" />
+        </label>
+        <label class="font-semibold">Author Email *
+          <input id="sub-email" type="email" required placeholder="author@example.com" class="mt-1 w-full px-3.5 py-2.5 rounded-xl surface-subtle text-sm" />
+        </label>
+        <label class="font-semibold sm:col-span-2">Author Bio / Social Link (optional)
+          <input id="sub-bio" placeholder="Short bio or website/Twitter link" class="mt-1 w-full px-3.5 py-2.5 rounded-xl surface-subtle text-sm" />
+        </label>
+      </div>
+
+      <div class="border-t border-subtle pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <label class="font-semibold sm:col-span-2">Novel Title *
+          <input id="sub-title" required placeholder="e.g. Chronicles of the Jade Spire" class="mt-1 w-full px-3.5 py-2.5 rounded-xl surface-subtle text-sm" />
+        </label>
+        <label class="font-semibold">Genre *
+          <select id="sub-genre" class="mt-1 w-full px-3.5 py-2.5 rounded-xl surface-subtle text-sm">
+            ${allGenres().map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('')}
+          </select>
+        </label>
+        <label class="font-semibold">Tags (comma-separated)
+          <input id="sub-tags" placeholder="Cultivation, Isekai, Magic, Weak to Strong" class="mt-1 w-full px-3.5 py-2.5 rounded-xl surface-subtle text-sm" />
+        </label>
+        <label class="font-semibold sm:col-span-2">Synopsis *
+          <textarea id="sub-synopsis" rows="3" required placeholder="Write a compelling summary of your story..." class="mt-1 w-full p-3.5 rounded-xl surface-subtle text-sm"></textarea>
+        </label>
+        <label class="font-semibold sm:col-span-2">Upload Novel File (.txt / .md) OR Paste Chapters Below
+          <input id="sub-file" type="file" accept=".txt,.md" class="mt-1 w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:font-bold" />
+        </label>
+        <label class="font-semibold sm:col-span-2">Paste Chapter(s) Text
+          <textarea id="sub-content" rows="6" placeholder="Chapter 1: The Beginning&#10;&#10;Write or paste your story text here..." class="mt-1 w-full p-3.5 rounded-xl surface-subtle text-sm font-mono"></textarea>
+        </label>
+      </div>
+
+      <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition">
+        Submit Novel for Review
+      </button>
+    </form>
+  </div>`;
+  refreshIcons();
+}
+
+async function handlePublicNovelSubmit(e) {
+  e.preventDefault();
+  const authorName = document.getElementById('sub-author')?.value.trim();
+  const authorEmail = document.getElementById('sub-email')?.value.trim();
+  const authorBio = document.getElementById('sub-bio')?.value.trim();
+  const title = document.getElementById('sub-title')?.value.trim();
+  const genre = document.getElementById('sub-genre')?.value || 'Fantasy';
+  const tags = (document.getElementById('sub-tags')?.value || '').split(',').map(t => t.trim()).filter(Boolean);
+  const synopsis = document.getElementById('sub-synopsis')?.value.trim();
+  const fileEl = document.getElementById('sub-file');
+  let rawText = document.getElementById('sub-content')?.value || '';
+
+  if (fileEl?.files?.[0]) {
+    rawText = await fileEl.files[0].text();
+  }
+  if (!rawText.trim()) {
+    toast('Please paste your chapter text or upload a .txt/.md file.', 'error');
+    return;
+  }
+
+  const chapters = [{
+    id: 'ch-1',
+    number: 1,
+    title: 'Chapter 1',
+    content: rawText.trim(),
+    wordCount: InkStore.countWords(rawText),
+    readMinutes: Math.max(1, Math.round(InkStore.countWords(rawText) / 230)),
+    publishedAt: new Date().toISOString().slice(0, 10),
+  }];
+
+  InkStore.addSubmission({ authorName, authorEmail, authorBio, title, genre, tags, synopsis, chapters });
+  toast('Novel submitted! The admin can now review & publish it from Studio.', 'success');
+  e.target.reset();
+}
+
 function renderStudio() {
   const root = document.getElementById('app-root');
   if (!AppState.studioUnlocked) {
@@ -1649,6 +1869,7 @@ function renderStudio() {
         { id: 'novels', label: `Manage Novels (${InkStore.catalog.length})`, icon: 'library' },
         { id: 'editor', label: 'Write / Edit Chapter', icon: 'pen-tool' },
         { id: 'github', label: '1-Click Live GitHub Sync', icon: 'git-branch' },
+        { id: 'inbox', label: `Submissions & Reports (${InkStore.getSubmissions().length + InkStore.getReports().length})`, icon: 'inbox' },
       ].map(t => `
         <button onclick="AppState.studio.tab='${t.id}';renderStudio();refreshIcons();"
           class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition ${st.tab === t.id ? 'bg-indigo-600 text-white shadow' : 'surface-card hover:border-indigo-500/50'}">
@@ -1661,6 +1882,7 @@ function renderStudio() {
     ${st.tab === 'novels' ? renderStudioNovelsTab() : ''}
     ${st.tab === 'editor' ? renderStudioEditorTab() : ''}
     ${st.tab === 'github' ? renderStudioGithubTab(gh) : ''}
+    ${st.tab === 'inbox' ? renderStudioInboxTab() : ''}
   </div>`;
   refreshIcons();
 }
