@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-11-29T13:07:22Z",
+  "updatedAt": "2026-11-30T15:06:12Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -40,7 +40,10 @@
     "openlibrary:/works/OL8193416W",
     "manybooks:400570",
     "standardebooks:the-duke-of-yorks-steps",
-    "openlibrary:/works/OL2772007W"
+    "openlibrary:/works/OL2772007W",
+    "manybooks:121080",
+    "standardebooks:an-enquiry-concerning-the-principles-of-morals",
+    "openlibrary:/works/OL16025215W"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -81,7 +84,10 @@
     "the-picture-of-dorian-gray",
     "sea-of-dreams",
     "the-duke-of-york-s-steps",
-    "the-yellow-wallpaper"
+    "the-yellow-wallpaper",
+    "finished",
+    "an-enquiry-concerning-the-principles-of-morals",
+    "novels-adventures-of-huckleberry-finn-adventures-of-tom-sawyer"
   ],
   "history": [
     {
@@ -434,6 +440,33 @@
       "chapters": 52,
       "words": 6685,
       "importedAt": "2026-11-29T13:07:22Z"
+    },
+    {
+      "sourceId": "manybooks:121080",
+      "slug": "finished",
+      "title": "Finished",
+      "source": "ManyBooks",
+      "chapters": 25,
+      "words": 123550,
+      "importedAt": "2026-11-30T15:04:58Z"
+    },
+    {
+      "sourceId": "standardebooks:an-enquiry-concerning-the-principles-of-morals",
+      "slug": "an-enquiry-concerning-the-principles-of-morals",
+      "title": "An Enquiry Concerning the Principles of Morals",
+      "source": "Standard Ebooks",
+      "chapters": 22,
+      "words": 55093,
+      "importedAt": "2026-11-30T15:05:02Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL16025215W",
+      "slug": "novels-adventures-of-huckleberry-finn-adventures-of-tom-sawyer",
+      "title": "Novels (Adventures of Huckleberry Finn / Adventures of Tom Sawyer)",
+      "source": "Open Library",
+      "chapters": 587,
+      "words": 194861,
+      "importedAt": "2026-11-30T15:06:12Z"
     }
   ]
 }
