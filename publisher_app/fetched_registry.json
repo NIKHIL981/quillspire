@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-11-30T15:06:12Z",
+  "updatedAt": "2026-12-01T22:26:25Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -43,7 +43,10 @@
     "openlibrary:/works/OL2772007W",
     "manybooks:121080",
     "standardebooks:an-enquiry-concerning-the-principles-of-morals",
-    "openlibrary:/works/OL16025215W"
+    "openlibrary:/works/OL16025215W",
+    "manybooks:121138",
+    "standardebooks:a-fighting-man-of-mars",
+    "openlibrary:/works/OL166894W"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -87,7 +90,10 @@
     "the-yellow-wallpaper",
     "finished",
     "an-enquiry-concerning-the-principles-of-morals",
-    "novels-adventures-of-huckleberry-finn-adventures-of-tom-sawyer"
+    "novels-adventures-of-huckleberry-finn-adventures-of-tom-sawyer",
+    "the-motor-boys-overland",
+    "a-fighting-man-of-mars",
+    "novel-1796163982"
   ],
   "history": [
     {
@@ -467,6 +473,33 @@
       "chapters": 587,
       "words": 194861,
       "importedAt": "2026-11-30T15:06:12Z"
+    },
+    {
+      "sourceId": "manybooks:121138",
+      "slug": "the-motor-boys-overland",
+      "title": "The Motor Boys Overland",
+      "source": "ManyBooks",
+      "chapters": 4,
+      "words": 47154,
+      "importedAt": "2026-12-01T22:25:08Z"
+    },
+    {
+      "sourceId": "standardebooks:a-fighting-man-of-mars",
+      "slug": "a-fighting-man-of-mars",
+      "title": "A Fighting Man of Mars",
+      "source": "Standard Ebooks",
+      "chapters": 21,
+      "words": 86267,
+      "importedAt": "2026-12-01T22:25:13Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL166894W",
+      "slug": "novel-1796163982",
+      "title": "Преступление и наказание",
+      "source": "Open Library",
+      "chapters": 41,
+      "words": 208719,
+      "importedAt": "2026-12-01T22:26:25Z"
     }
   ]
 }
