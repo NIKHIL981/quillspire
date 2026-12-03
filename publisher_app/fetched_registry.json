@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-01T22:26:25Z",
+  "updatedAt": "2026-12-03T03:37:25Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -46,7 +46,10 @@
     "openlibrary:/works/OL16025215W",
     "manybooks:121138",
     "standardebooks:a-fighting-man-of-mars",
-    "openlibrary:/works/OL166894W"
+    "openlibrary:/works/OL166894W",
+    "manybooks:122605",
+    "standardebooks:the-italian",
+    "openlibrary:/works/OL262421W"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -93,7 +96,10 @@
     "novels-adventures-of-huckleberry-finn-adventures-of-tom-sawyer",
     "the-motor-boys-overland",
     "a-fighting-man-of-mars",
-    "novel-1796163982"
+    "novel-1796163982",
+    "annette-the-metis-spy",
+    "the-italian",
+    "the-adventures-of-sherlock-holmes-12-stories"
   ],
   "history": [
     {
@@ -500,6 +506,33 @@
       "chapters": 41,
       "words": 208719,
       "importedAt": "2026-12-01T22:26:25Z"
+    },
+    {
+      "sourceId": "manybooks:122605",
+      "slug": "annette-the-metis-spy",
+      "title": "Annette, The Metis Spy",
+      "source": "ManyBooks",
+      "chapters": 3,
+      "words": 49348,
+      "importedAt": "2026-12-03T03:36:31Z"
+    },
+    {
+      "sourceId": "standardebooks:the-italian",
+      "slug": "the-italian",
+      "title": "The Italian",
+      "source": "Standard Ebooks",
+      "chapters": 37,
+      "words": 173955,
+      "importedAt": "2026-12-03T03:36:37Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL262421W",
+      "slug": "the-adventures-of-sherlock-holmes-12-stories",
+      "title": "The Adventures of Sherlock Holmes [12 stories]",
+      "source": "Open Library",
+      "chapters": 313,
+      "words": 108157,
+      "importedAt": "2026-12-03T03:37:25Z"
     }
   ]
 }
