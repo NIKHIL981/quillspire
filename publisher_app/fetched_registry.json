@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-03T03:37:25Z",
+  "updatedAt": "2026-12-04T05:08:19Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -49,7 +49,10 @@
     "openlibrary:/works/OL166894W",
     "manybooks:122605",
     "standardebooks:the-italian",
-    "openlibrary:/works/OL262421W"
+    "openlibrary:/works/OL262421W",
+    "manybooks:122710",
+    "openlibrary:/works/OL1168007W",
+    "manybooks:123864"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -99,7 +102,10 @@
     "novel-1796163982",
     "annette-the-metis-spy",
     "the-italian",
-    "the-adventures-of-sherlock-holmes-12-stories"
+    "the-adventures-of-sherlock-holmes-12-stories",
+    "the-pathfinder",
+    "animal-farm",
+    "lysbeth"
   ],
   "history": [
     {
@@ -533,6 +539,33 @@
       "chapters": 313,
       "words": 108157,
       "importedAt": "2026-12-03T03:37:25Z"
+    },
+    {
+      "sourceId": "manybooks:122710",
+      "slug": "the-pathfinder",
+      "title": "The Pathfinder",
+      "source": "ManyBooks",
+      "chapters": 9,
+      "words": 182818,
+      "importedAt": "2026-12-04T05:05:21Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL1168007W",
+      "slug": "animal-farm",
+      "title": "Animal Farm",
+      "source": "Open Library",
+      "chapters": 89,
+      "words": 26317,
+      "importedAt": "2026-12-04T05:06:25Z"
+    },
+    {
+      "sourceId": "manybooks:123864",
+      "slug": "lysbeth",
+      "title": "Lysbeth",
+      "source": "ManyBooks",
+      "chapters": 31,
+      "words": 159034,
+      "importedAt": "2026-12-04T05:08:19Z"
     }
   ]
 }
