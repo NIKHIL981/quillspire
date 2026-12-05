@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-04T05:08:19Z",
+  "updatedAt": "2026-12-05T13:12:08Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -52,7 +52,10 @@
     "openlibrary:/works/OL262421W",
     "manybooks:122710",
     "openlibrary:/works/OL1168007W",
-    "manybooks:123864"
+    "manybooks:123864",
+    "manybooks:124925",
+    "openlibrary:/works/OL10432709W",
+    "manybooks:125868"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -105,7 +108,10 @@
     "the-adventures-of-sherlock-holmes-12-stories",
     "the-pathfinder",
     "animal-farm",
-    "lysbeth"
+    "lysbeth",
+    "pickle-the-spy",
+    "novel-1796476211",
+    "king-of-the-khyber-rifles"
   ],
   "history": [
     {
@@ -566,6 +572,33 @@
       "chapters": 31,
       "words": 159034,
       "importedAt": "2026-12-04T05:08:19Z"
+    },
+    {
+      "sourceId": "manybooks:124925",
+      "slug": "pickle-the-spy",
+      "title": "Pickle the Spy",
+      "source": "ManyBooks",
+      "chapters": 9,
+      "words": 84121,
+      "importedAt": "2026-12-05T13:09:16Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL10432709W",
+      "slug": "novel-1796476211",
+      "title": "Братья Карамазовы",
+      "source": "Open Library",
+      "chapters": 872,
+      "words": 301978,
+      "importedAt": "2026-12-05T13:10:16Z"
+    },
+    {
+      "sourceId": "manybooks:125868",
+      "slug": "king-of-the-khyber-rifles",
+      "title": "King of the Khyber Rifles",
+      "source": "ManyBooks",
+      "chapters": 18,
+      "words": 106427,
+      "importedAt": "2026-12-05T13:12:08Z"
     }
   ]
 }
