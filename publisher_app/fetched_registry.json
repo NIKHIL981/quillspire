@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-05T13:12:08Z",
+  "updatedAt": "2026-12-06T13:11:07Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -55,7 +55,10 @@
     "manybooks:123864",
     "manybooks:124925",
     "openlibrary:/works/OL10432709W",
-    "manybooks:125868"
+    "manybooks:125868",
+    "manybooks:126406",
+    "openlibrary:/works/OL85892W",
+    "manybooks:121926"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -111,7 +114,10 @@
     "lysbeth",
     "pickle-the-spy",
     "novel-1796476211",
-    "king-of-the-khyber-rifles"
+    "king-of-the-khyber-rifles",
+    "the-four-faces",
+    "dracula",
+    "present-at-a-hanging-and-other-ghost-stories"
   ],
   "history": [
     {
@@ -599,6 +605,33 @@
       "chapters": 18,
       "words": 106427,
       "importedAt": "2026-12-05T13:12:08Z"
+    },
+    {
+      "sourceId": "manybooks:126406",
+      "slug": "the-four-faces",
+      "title": "The Four Faces",
+      "source": "ManyBooks",
+      "chapters": 29,
+      "words": 94119,
+      "importedAt": "2026-12-06T13:06:44Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL85892W",
+      "slug": "dracula",
+      "title": "Dracula",
+      "source": "Open Library",
+      "chapters": 375,
+      "words": 162772,
+      "importedAt": "2026-12-06T13:07:51Z"
+    },
+    {
+      "sourceId": "manybooks:121926",
+      "slug": "present-at-a-hanging-and-other-ghost-stories",
+      "title": "Present at a Hanging and Other Ghost Stories",
+      "source": "ManyBooks",
+      "chapters": 18,
+      "words": 17603,
+      "importedAt": "2026-12-06T13:11:07Z"
     }
   ]
 }
