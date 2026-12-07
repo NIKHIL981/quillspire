@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-07T16:41:14Z",
-  "totalNovels": 143,
+  "generatedAt": "2026-12-07T15:03:44Z",
+  "totalNovels": 146,
   "novels": [
     {
       "slug": "a-thousand-word-conversation-between-him-and-her",
@@ -140,6 +140,31 @@
       "chapterCount": 14,
       "latestChapterTitle": "Chapter 600 : I'm tired of it so I'm sorry",
       "latestChapterNumber": 14,
+      "updatedAt": "2026-12-07",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "slug": "enoch-soames",
+      "title": "Enoch Soames",
+      "author": "Max Beerbohm",
+      "genre": "Fantasy",
+      "tags": [
+        "Classic",
+        "Public Domain"
+      ],
+      "status": "Completed",
+      "contentRating": "Teen",
+      "featured": false,
+      "cover": "assets/covers/enoch-soames.jpg",
+      "views": 4208,
+      "bookmarks": 0,
+      "powerStones": 0,
+      "rating": 4.6,
+      "synopsis": "Subtitle: A Memory of the Eighteen-ninetiesPublished: 1919Language: en",
+      "totalWords": 13220,
+      "chapterCount": 8,
+      "latestChapterTitle": "Chapter 9",
+      "latestChapterNumber": 8,
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07"
     },
@@ -392,6 +417,35 @@
       "chapterCount": 11,
       "latestChapterTitle": "Chapter 141 : Episode 11 Legendary",
       "latestChapterNumber": 11,
+      "updatedAt": "2026-12-07",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "slug": "pride-and-prejudice",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "genre": "Romance",
+      "tags": [
+        "Brothers And Sisters",
+        "Courtship",
+        "Drama",
+        "English Literature",
+        "Families",
+        "Family"
+      ],
+      "status": "Completed",
+      "contentRating": "Teen",
+      "featured": false,
+      "cover": "assets/covers/pride-and-prejudice.jpg",
+      "views": 9017,
+      "bookmarks": 0,
+      "powerStones": 0,
+      "rating": 4.7,
+      "synopsis": "This book was produced in EPUB format by the Internet Archive.  The book pages were scanned and converted to EPUB format automatically. This process relies on optical character recognition, and is somewhat susceptible to errors. The book ma...",
+      "totalWords": 124381,
+      "chapterCount": 346,
+      "latestChapterTitle": "Chapter 349",
+      "latestChapterNumber": 346,
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07"
     },
@@ -672,6 +726,31 @@
       "chapterCount": 74,
       "latestChapterTitle": "Chapter 273 : 最終章三話「奇跡を起こす」",
       "latestChapterNumber": 74,
+      "updatedAt": "2026-12-07",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "slug": "the-early-short-fiction-of-edith-wharton",
+      "title": "The Early Short Fiction of Edith Wharton",
+      "author": "Edith Wharton",
+      "genre": "Fantasy",
+      "tags": [
+        "Classic",
+        "Public Domain"
+      ],
+      "status": "Completed",
+      "contentRating": "Teen",
+      "featured": false,
+      "cover": "assets/covers/the-early-short-fiction-of-edith-wharton.jpg",
+      "views": 4369,
+      "bookmarks": 0,
+      "powerStones": 0,
+      "rating": 4.6,
+      "synopsis": "Subtitle: Volume 1KerfolMrs. Manstey's ViewThe Bolted DoorThe DilettanteThe House Of The Dead HandVerse The Parting DayAeropagusA FailurePatienceWantsThe Last GiustianiniEuryalusHappinessPublished: 1911Language: en",
+      "totalWords": 45601,
+      "chapterCount": 15,
+      "latestChapterTitle": "IV",
+      "latestChapterNumber": 15,
       "updatedAt": "2026-12-07",
       "createdAt": "2026-12-07"
     },

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-06T13:11:07Z",
+  "updatedAt": "2026-12-07T15:03:41Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -58,7 +58,10 @@
     "manybooks:125868",
     "manybooks:126406",
     "openlibrary:/works/OL85892W",
-    "manybooks:121926"
+    "manybooks:121926",
+    "manybooks:127860",
+    "openlibrary:/works/OL66554W",
+    "manybooks:121848"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -117,7 +120,10 @@
     "king-of-the-khyber-rifles",
     "the-four-faces",
     "dracula",
-    "present-at-a-hanging-and-other-ghost-stories"
+    "present-at-a-hanging-and-other-ghost-stories",
+    "the-early-short-fiction-of-edith-wharton",
+    "pride-and-prejudice",
+    "enoch-soames"
   ],
   "history": [
     {
@@ -632,6 +638,33 @@
       "chapters": 18,
       "words": 17603,
       "importedAt": "2026-12-06T13:11:07Z"
+    },
+    {
+      "sourceId": "manybooks:127860",
+      "slug": "the-early-short-fiction-of-edith-wharton",
+      "title": "The Early Short Fiction of Edith Wharton",
+      "source": "ManyBooks",
+      "chapters": 15,
+      "words": 45601,
+      "importedAt": "2026-12-07T14:59:01Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL66554W",
+      "slug": "pride-and-prejudice",
+      "title": "Pride and Prejudice",
+      "source": "Open Library",
+      "chapters": 346,
+      "words": 124381,
+      "importedAt": "2026-12-07T14:59:59Z"
+    },
+    {
+      "sourceId": "manybooks:121848",
+      "slug": "enoch-soames",
+      "title": "Enoch Soames",
+      "source": "ManyBooks",
+      "chapters": 8,
+      "words": 13220,
+      "importedAt": "2026-12-07T15:03:41Z"
     }
   ]
 }
