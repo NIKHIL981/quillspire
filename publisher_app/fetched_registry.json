@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-07T15:03:41Z",
+  "updatedAt": "2026-12-08T15:27:40Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -61,7 +61,10 @@
     "manybooks:121926",
     "manybooks:127860",
     "openlibrary:/works/OL66554W",
-    "manybooks:121848"
+    "manybooks:121848",
+    "manybooks:126482",
+    "openlibrary:/works/OL450063W",
+    "manybooks:121957"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -123,7 +126,10 @@
     "present-at-a-hanging-and-other-ghost-stories",
     "the-early-short-fiction-of-edith-wharton",
     "pride-and-prejudice",
-    "enoch-soames"
+    "enoch-soames",
+    "the-old-english-baron",
+    "frankenstein-or-the-modern-prometheus",
+    "a-prisoner-in-fairyland"
   ],
   "history": [
     {
@@ -665,6 +671,33 @@
       "chapters": 8,
       "words": 13220,
       "importedAt": "2026-12-07T15:03:41Z"
+    },
+    {
+      "sourceId": "manybooks:126482",
+      "slug": "the-old-english-baron",
+      "title": "The Old English Baron",
+      "source": "ManyBooks",
+      "chapters": 3,
+      "words": 57124,
+      "importedAt": "2026-12-08T15:21:55Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL450063W",
+      "slug": "frankenstein-or-the-modern-prometheus",
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "source": "Open Library",
+      "chapters": 208,
+      "words": 76919,
+      "importedAt": "2026-12-08T15:23:09Z"
+    },
+    {
+      "sourceId": "manybooks:121957",
+      "slug": "a-prisoner-in-fairyland",
+      "title": "A Prisoner in Fairyland",
+      "source": "ManyBooks",
+      "chapters": 35,
+      "words": 140035,
+      "importedAt": "2026-12-08T15:27:40Z"
     }
   ]
 }
