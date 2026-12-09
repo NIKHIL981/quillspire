@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-08T15:27:40Z",
+  "updatedAt": "2026-12-09T17:54:41Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -64,7 +64,10 @@
     "manybooks:121848",
     "manybooks:126482",
     "openlibrary:/works/OL450063W",
-    "manybooks:121957"
+    "manybooks:121957",
+    "manybooks:122287",
+    "openlibrary:/works/OL45499W",
+    "manybooks:121171"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -129,7 +132,10 @@
     "enoch-soames",
     "the-old-english-baron",
     "frankenstein-or-the-modern-prometheus",
-    "a-prisoner-in-fairyland"
+    "a-prisoner-in-fairyland",
+    "vikram-and-the-vampire",
+    "tao-te-ching",
+    "a-love-story-by-a-bushman"
   ],
   "history": [
     {
@@ -698,6 +704,33 @@
       "chapters": 35,
       "words": 140035,
       "importedAt": "2026-12-08T15:27:40Z"
+    },
+    {
+      "sourceId": "manybooks:122287",
+      "slug": "vikram-and-the-vampire",
+      "title": "Vikram and the Vampire",
+      "source": "ManyBooks",
+      "chapters": 6,
+      "words": 80912,
+      "importedAt": "2026-12-09T17:48:40Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL45499W",
+      "slug": "tao-te-ching",
+      "title": "Tao te Ching",
+      "source": "Open Library",
+      "chapters": 49,
+      "words": 11073,
+      "importedAt": "2026-12-09T17:49:48Z"
+    },
+    {
+      "sourceId": "manybooks:121171",
+      "slug": "a-love-story-by-a-bushman",
+      "title": "A Love Story, by a Bushman",
+      "source": "ManyBooks",
+      "chapters": 15,
+      "words": 88336,
+      "importedAt": "2026-12-09T17:54:41Z"
     }
   ]
 }
