@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-09T17:54:41Z",
+  "updatedAt": "2026-12-10T19:36:18Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -67,7 +67,10 @@
     "manybooks:121957",
     "manybooks:122287",
     "openlibrary:/works/OL45499W",
-    "manybooks:121171"
+    "manybooks:121171",
+    "manybooks:121432",
+    "openlibrary:/works/OL262463W",
+    "manybooks:121517"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -135,7 +138,10 @@
     "a-prisoner-in-fairyland",
     "vikram-and-the-vampire",
     "tao-te-ching",
-    "a-love-story-by-a-bushman"
+    "a-love-story-by-a-bushman",
+    "michael",
+    "memoirs-of-sherlock-holmes-11-stories",
+    "marguerite-verne"
   ],
   "history": [
     {
@@ -731,6 +737,33 @@
       "chapters": 15,
       "words": 88336,
       "importedAt": "2026-12-09T17:54:41Z"
+    },
+    {
+      "sourceId": "manybooks:121432",
+      "slug": "michael",
+      "title": "Michael",
+      "source": "ManyBooks",
+      "chapters": 18,
+      "words": 108312,
+      "importedAt": "2026-12-10T19:29:24Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL262463W",
+      "slug": "memoirs-of-sherlock-holmes-11-stories",
+      "title": "Memoirs of Sherlock Holmes [11 stories]",
+      "source": "Open Library",
+      "chapters": 232,
+      "words": 79275,
+      "importedAt": "2026-12-10T19:30:38Z"
+    },
+    {
+      "sourceId": "manybooks:121517",
+      "slug": "marguerite-verne",
+      "title": "Marguerite Verne",
+      "source": "ManyBooks",
+      "chapters": 8,
+      "words": 112138,
+      "importedAt": "2026-12-10T19:36:18Z"
     }
   ]
 }
