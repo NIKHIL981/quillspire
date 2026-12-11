@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-10T19:36:18Z",
+  "updatedAt": "2026-12-11T20:50:25Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -70,7 +70,10 @@
     "manybooks:121171",
     "manybooks:121432",
     "openlibrary:/works/OL262463W",
-    "manybooks:121517"
+    "manybooks:121517",
+    "manybooks:121521",
+    "openlibrary:/works/OL114967W",
+    "manybooks:121588"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -141,7 +144,10 @@
     "a-love-story-by-a-bushman",
     "michael",
     "memoirs-of-sherlock-holmes-11-stories",
-    "marguerite-verne"
+    "marguerite-verne",
+    "the-solitary-summer",
+    "the-jungle",
+    "the-master-of-silence"
   ],
   "history": [
     {
@@ -764,6 +770,33 @@
       "chapters": 8,
       "words": 112138,
       "importedAt": "2026-12-10T19:36:18Z"
+    },
+    {
+      "sourceId": "manybooks:121521",
+      "slug": "the-solitary-summer",
+      "title": "The Solitary Summer",
+      "source": "ManyBooks",
+      "chapters": 8,
+      "words": 40987,
+      "importedAt": "2026-12-11T20:43:50Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL114967W",
+      "slug": "the-jungle",
+      "title": "The Jungle",
+      "source": "Open Library",
+      "chapters": 348,
+      "words": 156346,
+      "importedAt": "2026-12-11T20:44:52Z"
+    },
+    {
+      "sourceId": "manybooks:121588",
+      "slug": "the-master-of-silence",
+      "title": "The Master of Silence",
+      "source": "ManyBooks",
+      "chapters": 17,
+      "words": 30256,
+      "importedAt": "2026-12-11T20:50:25Z"
     }
   ]
 }
