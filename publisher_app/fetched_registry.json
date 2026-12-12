@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-11T20:50:25Z",
+  "updatedAt": "2026-12-12T19:36:31Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -73,7 +73,10 @@
     "manybooks:121517",
     "manybooks:121521",
     "openlibrary:/works/OL114967W",
-    "manybooks:121588"
+    "manybooks:121588",
+    "manybooks:121660",
+    "openlibrary:/works/OL471932W",
+    "manybooks:121859"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -147,7 +150,10 @@
     "marguerite-verne",
     "the-solitary-summer",
     "the-jungle",
-    "the-master-of-silence"
+    "the-master-of-silence",
+    "the-elixir-of-life",
+    "the-murder-of-roger-ackroyd",
+    "dr-heidenhoff-s-process"
   ],
   "history": [
     {
@@ -797,6 +803,33 @@
       "chapters": 17,
       "words": 30256,
       "importedAt": "2026-12-11T20:50:25Z"
+    },
+    {
+      "sourceId": "manybooks:121660",
+      "slug": "the-elixir-of-life",
+      "title": "The Elixir of Life",
+      "source": "ManyBooks",
+      "chapters": 3,
+      "words": 11356,
+      "importedAt": "2026-12-12T19:30:03Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL471932W",
+      "slug": "the-murder-of-roger-ackroyd",
+      "title": "The Murder of Roger Ackroyd",
+      "source": "Open Library",
+      "chapters": 237,
+      "words": 73830,
+      "importedAt": "2026-12-12T19:30:59Z"
+    },
+    {
+      "sourceId": "manybooks:121859",
+      "slug": "dr-heidenhoff-s-process",
+      "title": "Dr Heidenhoff's Process",
+      "source": "ManyBooks",
+      "chapters": 5,
+      "words": 33925,
+      "importedAt": "2026-12-12T19:36:31Z"
     }
   ]
 }
