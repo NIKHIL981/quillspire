@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-12T19:36:31Z",
+  "updatedAt": "2026-12-13T19:02:58Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -76,7 +76,10 @@
     "manybooks:121588",
     "manybooks:121660",
     "openlibrary:/works/OL471932W",
-    "manybooks:121859"
+    "manybooks:121859",
+    "manybooks:121904",
+    "openlibrary:/works/OL21177W",
+    "gutenberg:80001"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -153,7 +156,10 @@
     "the-master-of-silence",
     "the-elixir-of-life",
     "the-murder-of-roger-ackroyd",
-    "dr-heidenhoff-s-process"
+    "dr-heidenhoff-s-process",
+    "ascension",
+    "wuthering-heights",
+    "a-bird-in-the-hand"
   ],
   "history": [
     {
@@ -830,6 +836,33 @@
       "chapters": 5,
       "words": 33925,
       "importedAt": "2026-12-12T19:36:31Z"
+    },
+    {
+      "sourceId": "manybooks:121904",
+      "slug": "ascension",
+      "title": "Ascension",
+      "source": "ManyBooks",
+      "chapters": 2,
+      "words": 4361,
+      "importedAt": "2026-12-13T19:00:57Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL21177W",
+      "slug": "wuthering-heights",
+      "title": "Wuthering Heights",
+      "source": "Open Library",
+      "chapters": 377,
+      "words": 124174,
+      "importedAt": "2026-12-13T19:02:36Z"
+    },
+    {
+      "sourceId": "gutenberg:80001",
+      "slug": "a-bird-in-the-hand",
+      "title": "A bird in the hand",
+      "source": "Project Gutenberg",
+      "chapters": 3,
+      "words": 11839,
+      "importedAt": "2026-12-13T19:02:58Z"
     }
   ]
 }
