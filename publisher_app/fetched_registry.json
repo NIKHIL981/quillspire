@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-13T19:02:58Z",
+  "updatedAt": "2026-12-14T20:52:55Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -79,7 +79,10 @@
     "manybooks:121859",
     "manybooks:121904",
     "openlibrary:/works/OL21177W",
-    "gutenberg:80001"
+    "gutenberg:80001",
+    "manybooks:122302",
+    "openlibrary:/works/OL1063588W",
+    "manybooks:122745"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -159,7 +162,10 @@
     "dr-heidenhoff-s-process",
     "ascension",
     "wuthering-heights",
-    "a-bird-in-the-hand"
+    "a-bird-in-the-hand",
+    "erewhon-revisited",
+    "les-mis-rables",
+    "daybreak-a-romance-of-an-old-world"
   ],
   "history": [
     {
@@ -863,6 +869,33 @@
       "chapters": 3,
       "words": 11839,
       "importedAt": "2026-12-13T19:02:58Z"
+    },
+    {
+      "sourceId": "manybooks:122302",
+      "slug": "erewhon-revisited",
+      "title": "Erewhon Revisited",
+      "source": "ManyBooks",
+      "chapters": 4,
+      "words": 88303,
+      "importedAt": "2026-12-14T20:44:36Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL1063588W",
+      "slug": "les-mis-rables",
+      "title": "Les Misérables",
+      "source": "Open Library",
+      "chapters": 394,
+      "words": 115012,
+      "importedAt": "2026-12-14T20:45:59Z"
+    },
+    {
+      "sourceId": "manybooks:122745",
+      "slug": "daybreak-a-romance-of-an-old-world",
+      "title": "Daybreak: A Romance of an Old World",
+      "source": "ManyBooks",
+      "chapters": 9,
+      "words": 122087,
+      "importedAt": "2026-12-14T20:52:55Z"
     }
   ]
 }
