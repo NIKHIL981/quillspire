@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-16T00:37:01Z",
+  "updatedAt": "2026-12-16T15:33:33Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -85,7 +85,10 @@
     "manybooks:122745",
     "manybooks:123926",
     "openlibrary:/works/OL138052W",
-    "manybooks:124940"
+    "manybooks:124940",
+    "openlibrary:/works/OL32466W",
+    "gutenberg:2701",
+    "openlibrary:/works/OL52266W"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -171,7 +174,10 @@
     "daybreak-a-romance-of-an-old-world",
     "the-dock-rats-of-new-york",
     "alice-s-adventures-in-wonderland",
-    "dope"
+    "dope",
+    "a-christmas-carol",
+    "moby-dick-or-the-whale",
+    "the-invisible-man"
   ],
   "history": [
     {
@@ -929,6 +935,33 @@
       "chapters": 44,
       "words": 91782,
       "importedAt": "2026-12-16T00:37:01Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL32466W",
+      "slug": "a-christmas-carol",
+      "title": "A Christmas Carol",
+      "source": "Open Library",
+      "chapters": 19,
+      "words": 201938,
+      "importedAt": "2026-12-16T15:30:17Z"
+    },
+    {
+      "sourceId": "gutenberg:2701",
+      "slug": "moby-dick-or-the-whale",
+      "title": "Moby Dick; Or, The Whale",
+      "source": "Project Gutenberg",
+      "chapters": 11,
+      "words": 219407,
+      "importedAt": "2026-12-16T15:31:03Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL52266W",
+      "slug": "the-invisible-man",
+      "title": "The Invisible Man",
+      "source": "Open Library",
+      "chapters": 215,
+      "words": 55315,
+      "importedAt": "2026-12-16T15:33:33Z"
     }
   ]
 }
