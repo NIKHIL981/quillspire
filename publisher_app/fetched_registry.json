@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-14T20:52:55Z",
+  "updatedAt": "2026-12-16T00:37:01Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -82,7 +82,10 @@
     "gutenberg:80001",
     "manybooks:122302",
     "openlibrary:/works/OL1063588W",
-    "manybooks:122745"
+    "manybooks:122745",
+    "manybooks:123926",
+    "openlibrary:/works/OL138052W",
+    "manybooks:124940"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -165,7 +168,10 @@
     "a-bird-in-the-hand",
     "erewhon-revisited",
     "les-mis-rables",
-    "daybreak-a-romance-of-an-old-world"
+    "daybreak-a-romance-of-an-old-world",
+    "the-dock-rats-of-new-york",
+    "alice-s-adventures-in-wonderland",
+    "dope"
   ],
   "history": [
     {
@@ -896,6 +902,33 @@
       "chapters": 9,
       "words": 122087,
       "importedAt": "2026-12-14T20:52:55Z"
+    },
+    {
+      "sourceId": "manybooks:123926",
+      "slug": "the-dock-rats-of-new-york",
+      "title": "The Dock Rats of New York",
+      "source": "ManyBooks",
+      "chapters": 9,
+      "words": 53708,
+      "importedAt": "2026-12-16T00:14:59Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL138052W",
+      "slug": "alice-s-adventures-in-wonderland",
+      "title": "Alice's Adventures in Wonderland",
+      "source": "Open Library",
+      "chapters": 162,
+      "words": 30831,
+      "importedAt": "2026-12-16T00:16:04Z"
+    },
+    {
+      "sourceId": "manybooks:124940",
+      "slug": "dope",
+      "title": "Dope",
+      "source": "ManyBooks",
+      "chapters": 44,
+      "words": 91782,
+      "importedAt": "2026-12-16T00:37:01Z"
     }
   ]
 }
