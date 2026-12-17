@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-12-16T15:33:33Z",
+  "updatedAt": "2026-12-17T10:54:03Z",
   "source_ids": [
     "manybooks:401025",
     "manybooks:396496",
@@ -88,7 +88,10 @@
     "manybooks:124940",
     "openlibrary:/works/OL32466W",
     "gutenberg:2701",
-    "openlibrary:/works/OL52266W"
+    "openlibrary:/works/OL52266W",
+    "openlibrary:/works/OL77746W",
+    "openlibrary:/works/OL1099513W",
+    "openlibrary:/works/OL468431W"
   ],
   "slugs": [
     "the-paladin-chronicles",
@@ -177,7 +180,10 @@
     "dope",
     "a-christmas-carol",
     "moby-dick-or-the-whale",
-    "the-invisible-man"
+    "the-invisible-man",
+    "anne-of-green-gables",
+    "voyage-au-centre-de-la-terre",
+    "the-great-gatsby"
   ],
   "history": [
     {
@@ -962,6 +968,33 @@
       "chapters": 215,
       "words": 55315,
       "importedAt": "2026-12-16T15:33:33Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL77746W",
+      "slug": "anne-of-green-gables",
+      "title": "Anne of Green Gables",
+      "source": "Open Library",
+      "chapters": 411,
+      "words": 112126,
+      "importedAt": "2026-12-17T10:52:29Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL1099513W",
+      "slug": "voyage-au-centre-de-la-terre",
+      "title": "Voyage au Centre de la Terre",
+      "source": "Open Library",
+      "chapters": 384,
+      "words": 76489,
+      "importedAt": "2026-12-17T10:53:56Z"
+    },
+    {
+      "sourceId": "openlibrary:/works/OL468431W",
+      "slug": "the-great-gatsby",
+      "title": "The Great Gatsby",
+      "source": "Open Library",
+      "chapters": 124,
+      "words": 51976,
+      "importedAt": "2026-12-17T10:54:03Z"
     }
   ]
 }
