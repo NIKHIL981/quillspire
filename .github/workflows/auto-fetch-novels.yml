@@ -1,9 +1,6 @@
 name: Auto-Fetch Public-Domain Novels
 
 on:
-  schedule:
-    # Runs automatically every day at 04:00 UTC
-    - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
       source:
@@ -87,5 +84,4 @@ jobs:
           else
             git commit -m "Auto-add public-domain novels"
             git push
-            gh workflow run deploy.yml --ref main
           fi

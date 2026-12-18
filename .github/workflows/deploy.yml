@@ -1,8 +1,6 @@
 name: Deploy Quillspire to Hostinger & GitHub Pages
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +14,7 @@ concurrency:
 
 jobs:
   deploy-hostinger:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

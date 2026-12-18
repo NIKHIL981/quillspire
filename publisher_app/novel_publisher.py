@@ -593,6 +593,14 @@ def rebuild_site_index(base_url="https://chaya.futureagentlab.com"):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-91FQB1317R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-91FQB1317R');
+  </script>
   <title>{title_esc} by {author_esc} \u2014 Read Free on Quillspire</title>
   <meta name="description" content="Read '{title_esc}' by {author_esc} \u2014 {genre_esc}. {syn_esc[:160]}" />
   <meta name="keywords" content="{title_esc}, {author_esc}, {genre_esc}, {tags_str}, web novel, free online, Quillspire" />
@@ -601,7 +609,7 @@ def rebuild_site_index(base_url="https://chaya.futureagentlab.com"):
   <meta property="og:type" content="book" />
   <meta property="og:site_name" content="Quillspire" />
   <meta property="og:title" content="{title_esc} \u2014 Quillspire" />
-  <meta property="og:description" content="{syn_esc[:200]}" />
+  <meta property="og:description" content="{syn_esc[:160]}" />
   <meta property="og:url" content="{page_url}" />
   <meta property="og:image" content="{html.escape(cov)}" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -611,7 +619,6 @@ def rebuild_site_index(base_url="https://chaya.futureagentlab.com"):
   <script type="application/ld+json">
 {json.dumps(book_ld, ensure_ascii=False, indent=2)}
   </script>
-  <meta http-equiv="refresh" content="0; url={prefix}/#novel/{urllib.parse.quote(slug)}" />
   <style>
     body{{margin:0;background:#0b0f19;color:#e2e8f0;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center}}
     a{{color:#818cf8;text-decoration:none}}
@@ -625,7 +632,7 @@ def rebuild_site_index(base_url="https://chaya.futureagentlab.com"):
   <div class="card">
     <h1>{title_esc}</h1>
     <div class="meta">by {author_esc} &bull; {genre_esc} &bull; {s.get('chapterCount', 0)} Chapters &bull; {html.escape(s.get('status', 'Ongoing'))}</div>
-    <p style="color:#cbd5e1;font-size:.9rem">{syn_esc[:200]}</p>
+    <p style="color:#cbd5e1;font-size:.9rem">{syn_esc}</p>
     <a class="btn" href="{prefix}/#novel/{urllib.parse.quote(slug)}">Read Now on Quillspire</a>
     <p style="margin-top:16px;font-size:.8rem;color:#64748b">
       <a href="{prefix}/">Back to Quillspire Home</a> &bull;
@@ -648,11 +655,18 @@ def rebuild_site_index(base_url="https://chaya.futureagentlab.com"):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-91FQB1317R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-91FQB1317R');
+  </script>
   <title>{title_esc} \u2014 Chapter {ch_num} | Quillspire</title>
   <meta name="description" content="Read {title_esc} Chapter {ch_num} by {author_esc} free online on Quillspire." />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="{ch_url}" />
-  <meta http-equiv="refresh" content="0; url={prefix}/#read/{urllib.parse.quote(slug)}/{ch_num}" />
 </head>
 <body style="background:#0b0f19;color:#e2e8f0;font-family:sans-serif;text-align:center;padding:48px">
   <h1>{title_esc} \u2014 Chapter {ch_num}</h1>
@@ -669,10 +683,8 @@ def rebuild_site_index(base_url="https://chaya.futureagentlab.com"):
     ]
     for s in summaries:
         qslug = urllib.parse.quote(s["slug"])
-        urls.append(f"  <url><loc>{prefix}/novels/{qslug}/</loc><lastmod>{s['updatedAt']}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
-        max_seo_ch = min(5, int(s.get("chapterCount", 0) or 0))
-        for ch_num in range(1, max_seo_ch + 1):
-            urls.append(f"  <url><loc>{prefix}/novels/{qslug}/chapter-{ch_num}/</loc><lastmod>{s['updatedAt']}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>")
+        if int(s.get("chapterCount") or 0) > 3:
+            urls.append(f"  <url><loc>{prefix}/novels/{qslug}/</loc><lastmod>{s['updatedAt']}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>")
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n"
     (SITE_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     return len(summaries)
